@@ -12,10 +12,15 @@ public partial class Form1 : Form
     private static readonly Color Soluk = Color.FromArgb(150, 163, 184);
 
     // Yazı tipleri
-    private readonly Font fBaslik = new Font("Segoe UI", 8.5f, FontStyle.Bold);
-    private readonly Font fMetin = new Font("Segoe UI", 9.5f);
-    private readonly Font fDeger = new Font("Segoe UI", 11f, FontStyle.Bold);
-    private readonly Font fSure = new Font("Consolas", 30f, FontStyle.Bold);
+    // Yazı tipleri piksel biriminde: düzen sabit pikselle çizildiği için ekran ölçeği (%125 vb.)
+    // değişse bile yazılar yerinden taşmaz.
+    private static Font Yazi(string ad, float punto, FontStyle stil = FontStyle.Regular) =>
+        new Font(ad, punto * 96f / 72f, stil, GraphicsUnit.Pixel);
+
+    private readonly Font fBaslik = Yazi("Segoe UI", 8.5f, FontStyle.Bold);
+    private readonly Font fMetin = Yazi("Segoe UI", 9.5f);
+    private readonly Font fDeger = Yazi("Segoe UI", 11f, FontStyle.Bold);
+    private readonly Font fSure = Yazi("Consolas", 30f, FontStyle.Bold);
 
     private readonly System.Windows.Forms.Timer sureTimer = new System.Windows.Forms.Timer { Interval = 1000 };
     private readonly System.Windows.Forms.Timer animTimer = new System.Windows.Forms.Timer { Interval = 20 };
@@ -57,6 +62,7 @@ public partial class Form1 : Form
     private void ArayuzuKur()
     {
         Text = "Renk Avcıları";
+        AutoScaleMode = AutoScaleMode.None;
         ClientSize = new Size(1000, 740);
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
@@ -68,7 +74,7 @@ public partial class Form1 : Form
         var baslik = new Label
         {
             Text = "Renk Avcıları",
-            Font = new Font("Segoe UI", 20f, FontStyle.Bold),
+            Font = Yazi("Segoe UI", 20f, FontStyle.Bold),
             ForeColor = Color.White,
             AutoSize = true,
             Location = new Point(18, 10)
@@ -96,7 +102,7 @@ public partial class Form1 : Form
         Controls.Add(cmbSeviye);
 
         btnYeni.Text = "Yeni Oyun";
-        btnYeni.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+        btnYeni.Font = Yazi("Segoe UI", 9.5f, FontStyle.Bold);
         btnYeni.FlatStyle = FlatStyle.Flat;
         btnYeni.FlatAppearance.BorderSize = 0;
         btnYeni.BackColor = Color.FromArgb(52, 120, 220);
